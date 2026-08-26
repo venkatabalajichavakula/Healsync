@@ -1,0 +1,251 @@
+@import "tailwindcss";
+
+/* ─── Google Stitch v4 Theme ────────────────────────────────────────── */
+@theme {
+  /* Colors from Stitch Design */
+  --color-primary: #004370;
+  --color-primaryContainer: #005b96;
+  --color-onPrimary: #ffffff;
+  --color-onPrimaryContainer: #abd2ff;
+  
+  --color-secondary: #4b6079;
+  --color-secondaryContainer: #cbe2ff;
+  --color-onSecondaryContainer: #4f647d;
+  
+  --color-tertiary: #663300;
+  --color-tertiaryContainer: #894600;
+  --color-onTertiaryContainer: #ffc295;
+  
+  --color-error: #ba1a1a;
+  --color-errorContainer: #ffdad6;
+  --color-onErrorContainer: #93000a;
+  
+  --color-background: #f8f9ff;
+  
+  --color-surface: #f8f9ff;
+  --color-surfaceBright: #f8f9ff;
+  --color-surfaceDim: #d8dadf;
+  --color-surfaceContainerLowest: #ffffff;
+  --color-surfaceContainerLow: #f2f3f9;
+  --color-surfaceContainer: #eceef3;
+  --color-surfaceContainerHigh: #e7e8ed;
+  --color-surfaceContainerHighest: #e1e2e8;
+  --color-surfaceVariant: #e1e2e8;
+  --color-onSurface: #191c20;
+  --color-onSurfaceVariant: #414750;
+  
+  --color-outline: #717781;
+  --color-outlineVariant: #c1c7d1;
+
+  /* Fonts from Stitch Design */
+  --font-headline: 'Inter', system-ui, sans-serif;
+  --font-display: 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-label: 'Public Sans', system-ui, sans-serif;
+
+  /* Custom animations */
+  --animate-fade-in: fadeIn 0.4s ease-out both;
+  --animate-slide-up: slideUp 0.4s ease-out both;
+  --animate-pulse-glow: pulseGlow 2.5s ease-in-out infinite;
+
+  /* Custom keyframes */
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 16px rgba(0, 67, 112, 0.2); }
+    50% { box-shadow: 0 0 32px rgba(0, 67, 112, 0.5); }
+  }
+}
+
+/* ─── CSS Custom Properties for backward compatibility ──────────────── */
+:root {
+  --primary: #004370;
+  --primary-container: #005b96;
+  --background: #f8f9ff;
+  --surface: #f8f9ff;
+  --on-surface: #191c20;
+  --on-surface-variant: #414750;
+  --outline: #717781;
+  --outline-variant: #c1c7d1;
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(193, 199, 209, 0.4);
+}
+
+/* ─── Base Styles ────────────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--background);
+  color: var(--on-surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Material symbols adjustments */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  vertical-align: middle;
+  user-select: none;
+}
+.material-symbols-outlined.filled {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Hide scrollbars or style them clean */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--outline-variant);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--outline);
+}
+
+/* ─── Stitch UI Styling Overrides ────────────────────────────────── */
+
+.glass-card {
+  position: relative;
+  border-radius: 1rem;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #004370, #005b96, #2563eb);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Badge variants */
+.badge-critical {
+  font-family: 'Public Sans', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.625rem;
+  border-radius: 9999px;
+  background: #ffdad6;
+  color: #93000a;
+  border: 1px solid rgba(186, 26, 26, 0.2);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.badge-warning {
+  font-family: 'Public Sans', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.625rem;
+  border-radius: 9999px;
+  background: #ffdcc4;
+  color: #703800;
+  border: 1px solid rgba(137, 70, 0, 0.2);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.badge-safe {
+  font-family: 'Public Sans', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.625rem;
+  border-radius: 9999px;
+  background: #e8f5e9;
+  color: #2e7d32;
+  border: 1px solid rgba(46, 125, 50, 0.2);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.badge-blue {
+  font-family: 'Public Sans', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.625rem;
+  border-radius: 9999px;
+  background: #d0e4ff;
+  color: #00497a;
+  border: 1px solid rgba(0, 91, 150, 0.2);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+/* Tab button */
+.tab-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  flex: 1;
+  padding: 0.875rem;
+  font-size: 0.875rem;
+  font-family: 'Public Sans', sans-serif;
+  font-weight: 600;
+  transition: all 0.2s ease-in-out;
+  color: var(--on-surface-variant);
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  background: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+}
+
+.tab-btn.active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+  font-weight: 700;
+}
+
+.tab-btn:hover:not(.active) {
+  color: var(--on-surface);
+  background: var(--surface-container-low);
+}
+
+.ai-explanation-content {
+  display: none;
+  overflow: hidden;
+  transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;
+  max-height: 0;
+  opacity: 0;
+}
+.ai-explanation-content.expanded {
+  display: block;
+  max-height: 500px;
+  opacity: 1;
+  margin-top: 0.5rem;
+}
+
+/* Animation utilities */
+.animate-fade-in { animation: fadeIn 0.4s ease-out both; }
+.animate-slide-up { animation: slideUp 0.4s ease-out both; }
+.animate-pulse-glow { animation: pulseGlow 2.5s ease-in-out infinite; }
